@@ -28,6 +28,15 @@ fn get_launch_args() -> Vec<String> {
 }
 
 #[tauri::command]
+fn open_releases_page(window: tauri::WebviewWindow) -> Result<(), String> {
+    if window.label() != "main" {
+        return Err("Only the main window can open the releases page".into());
+    }
+    let url = include_str!("../../src/platform/releases-url.txt").trim();
+    open::that_detached(url).map_err(|error| error.to_string())
+}
+
+#[tauri::command]
 fn allow_launch_file_paths(app: tauri::AppHandle) -> Result<(), String> {
     let scope = app.fs_scope();
 
@@ -57,10 +66,10 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
-        .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
             get_launch_args,
             allow_launch_file_paths,
+            open_releases_page,
             export_file::write_export_file
         ])
         .setup(|app| {

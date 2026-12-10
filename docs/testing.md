@@ -106,6 +106,12 @@ WebGL、レイアウトなどが低い値でも、それだけで未検証とは
 ### CIとリリースの待ち時間
 
 通常CIとリリースは共通の[quality gate](../.github/workflows/quality-gate.yml)を使う。
+npmは開発依存も含めて `npm audit` で検査する。Rustは
+`cargo deny --manifest-path src-tauri/Cargo.toml --locked --all-features --config src-tauri/deny.toml check advisories`
+で、ビルド時に使う依存の脆弱性・保守終了・取り下げを検査する。
+Cargoは無効な任意依存もロックファイルに記録することがある。対象crateが使われる経路は
+`cargo tree --locked --manifest-path src-tauri/Cargo.toml --all-features --target all -i <crate>` で確認できる。[Cargoの該当課題](https://github.com/rust-lang/cargo/issues/10801)
+
 lint、公開スクリプト、カバレッジ付き全Vitest、Webビルドを実行し、その同じWeb成果物で
 全E2Eを4つの独立したランナーへ分割する。各組は従来どおり1 workerでファイル内の順序を保つ。
 テストの除外や閾値の緩和はしない。全組の結果をHTMLへ統合し、どの組の失敗・不安定・未実行も

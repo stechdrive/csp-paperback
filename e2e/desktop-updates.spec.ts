@@ -7,15 +7,16 @@ async function desktop(page: Page) {
   await page.addInitScript(() => {
     const host = window as unknown as Record<string, unknown>
     host.isTauri = true
-    host.__openedReleases = [] as string[]
+    host.__openedReleases = 0
     host.__TAURI_INTERNALS__ = {
       metadata: { currentWindow: { label: 'main' }, currentWebview: { label: 'main' } },
       transformCallback: () => 1,
       unregisterCallback: () => {},
-      invoke: async (command: string, args?: { url?: string }) => {
+      invoke: async (command: string, args?: Record<string, unknown>) => {
         if (command === 'get_launch_args') return []
-        if (command === 'plugin:opener|open_url') {
-          (host.__openedReleases as string[]).push(args!.url!)
+        if (command === 'open_releases_page') {
+          if (Object.keys(args ?? {}).length) throw new Error('The releases command takes no arguments')
+          host.__openedReleases = Number(host.__openedReleases) + 1
           return
         }
         if (command === 'plugin:event|listen') return 1
@@ -56,11 +57,11 @@ test('desktop checks wait for dialogs, remember frequency and open the release l
   await expect(notification).toBeVisible()
   await expect(notification).toContainText('v999.1.2')
   await expect(notification).toContainText('ダウンロード・インストールは自動で行いません')
-  expect(await page.evaluate(() => (window as unknown as { __openedReleases: string[] }).__openedReleases)).toEqual([])
+  expect(await page.evaluate(() => (window as unknown as { __openedReleases: number }).__openedReleases)).toBe(0)
   await page.screenshot({ path: testInfo.outputPath('update-notification.png') })
   await notification.getByRole('button', { name: 'GitHub Releases をブラウザで開く' }).click()
-  await expect.poll(() => page.evaluate(() => (window as unknown as { __openedReleases: string[] }).__openedReleases))
-    .toEqual(['https://github.com/stechdrive/csp-paperback/releases'])
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __openedReleases: number }).__openedReleases))
+    .toBe(1)
   await notification.getByRole('button', { name: '閉じる', exact: true }).click()
 
   const preferences = await openSettings(page)
