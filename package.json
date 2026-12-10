@@ -1,7 +1,7 @@
 {
   "name": "csp-paperback",
   "private": true,
-  "version": "1.43.355",
+  "version": "1.43.356",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
