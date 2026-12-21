@@ -55,13 +55,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## celcodec 0.10.0 (GPL-3.0-or-later)
+## celcodec 0.11.1 (GPL-3.0-or-later)
 
 Copyright (c) 2025-2026 stechdrive. celcodec is licensed under the GNU General
 Public License, version 3 or (at your option) any later version. The application
 source tree includes the library, its corresponding TypeScript source, build
 script, compiler configuration and THIRD_PARTY_NOTICES.md together in
-`vendor/celcodec-0.10.0-78ee60458a5c.tgz`.
+`vendor/celcodec-0.11.1-294016b7ae53.tgz`.
 
 The MIT permission notice below applies to the earlier code adapted from
 csp-paperback (`9256c0326dcbb628ed8c601bf17253c3ca2300dd`) and xsheet-remap
