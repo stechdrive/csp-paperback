@@ -458,7 +458,7 @@ dependencies = [
 
 [[package]]
 name = "csp-paperback"
-version = "1.43.357"
+version = "1.43.358"
 dependencies = [
  "open",
  "percent-encoding",

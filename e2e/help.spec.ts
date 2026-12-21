@@ -14,7 +14,7 @@ test('ヘルプで本体のGPL全文と同梱CLIPライブラリの版・ライ�
   await expect(dialog.getByText(/END OF TERMS AND CONDITIONS/)).toBeVisible()
   await expect(dialog.getByText(/Copyright \(c\) 2025 stechdrive · GPL-3.0-or-later/)).toBeVisible()
   await dialog.getByText('CLIP 関連の第三者ライセンス・謝辞', { exact: true }).click()
-  await expect(dialog.getByText(/celcodec 0\.10\.0 \(GPL-3\.0-or-later\)/)).toBeVisible()
+  await expect(dialog.getByText(/celcodec 0\.11\.1 \(GPL-3\.0-or-later\)/)).toBeVisible()
   await expect(dialog.getByRole('link', { name: '同梱 JavaScript のライセンス一覧' })).toHaveAttribute('href', /DEPENDENCY_LICENSES\.txt$/)
 })
 

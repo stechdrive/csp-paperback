@@ -2,12 +2,14 @@
 
 ## 固定するパッケージ
 
-- 版: **0.10.0**（`GPL-3.0-or-later`）
-- 提供側コミット: `1b0cb17d59bb994427b2cc002a7fa142698507fe`
-- [同梱パッケージと対応ソース](../vendor/celcodec-0.10.0-78ee60458a5c.tgz)
-- SHA-256: `78ee60458a5ceaa036565773c9293afdcee0bb6c5e89981cba7c0edf4e046cbe`
+- 版: **0.11.1**（`GPL-3.0-or-later`）
+- 提供側コミット: `c2dcdc297def44d8f4acdf130108adce8321c115`
+- [同梱パッケージと対応ソース](../vendor/celcodec-0.11.1-294016b7ae53.tgz)
+- SHA-256: `294016b7ae53b1f8ccbd380d64aef5232a132cfaf7c24456e6e9fb36a3982c03`
 
 検証済みの379ファイルのtarballをpackage-lockのintegrityで固定する。このリポジトリだけをcloneして `npm ci` でインストールできる。パッケージには実行用JS・型定義と、それに対応するTypeScriptソース、`tsconfig.json`、ビルドスクリプトが入っている。展開先で開発依存を入れると `npm run build` で再ビルドできる。
+
+0.11.1では、[Issue #1](https://github.com/stechdrive/csp-paperback/issues/1)で報告された、黒と白の両方を使う1ビットのモノクロラスターレイヤーを復元する。CSP 5.1.5で作成した517×275画素のCLIPを単独で読み込み、レイヤーカラーを適用したPNGを出力した。CSPのRGBカラー書き出しと全画素のアルファおよび不透明部分のRGBが一致した。
 
 0.10.0では、CLIP単独読み込みで閉じたベクター線の終点から始点までを復元する。CSPで保存した3本の閉じ線について、各3点で復元したレイヤーに線色が出ることを保存プレビューと照合した。ブラシ描画の近似診断は引き続き表示する。
 
